@@ -1,0 +1,18 @@
+# grav for Fructus
+
+Planets spinning around a pulsar: xscreensaver's `grav`, by Greg Bowering, for
+the [Fructus](https://github.com/erikcorry/fructus) computer. The planets are
+sprites and their trails are 320x240 pixels in 8 colours.
+
+![Planets and their trails around the pulsar](screenshot.png)
+
+Install `fructus-toolchain` 0.3.0 or newer from the
+[releases](https://github.com/erikcorry/fructus/releases), then:
+
+```
+make            # grav.bin
+make run        # in a window, on the simulator
+make frames     # the first seconds as PNG files
+```
+
+The licence is the original's, at the top of `grav.c`.
