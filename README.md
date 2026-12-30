@@ -15,4 +15,8 @@ make run        # in a window, on the simulator
 make frames     # the first seconds as PNG files
 ```
 
+The program is 4.3 KB of code and constants, of the 32 KB there is room for.
+(`grav.bin` is 37 KB because it is an image of memory from address 0, and the
+program starts at 32 KB.) The trails take another 25 KB of RAM.
+
 The licence is the original's, at the top of `grav.c`.
