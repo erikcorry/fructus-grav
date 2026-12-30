@@ -1,24 +1,31 @@
-# Needs the fructus-toolchain package, 0.3.0 or newer:
+# Needs the fructus-toolchain package, 0.3.1 or newer:
 # https://github.com/erikcorry/fructus/releases
 
 CC     = fructus-elf-gcc
-RUN    = fructus-run
 CFLAGS = -O2 -Wall -Wextra
 
 grav.bin: grav.c
 	$(CC) $(CFLAGS) $< -o grav
 
-# In a window, at the board's speed, until it is closed.
+# On the simulator, in a window, at the board's speed, until it is closed.
 run: grav.bin
-	$(RUN) $< --keyboard
+	fructus-run $< --keyboard
 
-# The first three seconds or so, as frames/frame-0001.png and on.  The program
-# never ends, so the simulator stops it, which is exit status 125.
+# The first five seconds as frames/frame-0001.png and on.
 frames: grav.bin
 	rm -rf frames
-	$(RUN) $< --frames frames || [ $$? = 125 ]
+	fructus-run $< --frames frames --max-frames 300
+
+# For the flash of a board, with what grav.json says of it for the chooser.
+grav.pkg: grav.json icon.ppm grav.bin
+	fructus-package $< -o $@
+
+# Onto a Fructus Model A, over USB: section 9, or make flash SECTION=10.
+SECTION = 9
+flash: grav.pkg
+	fructus-flash-section --data $(SECTION) $<
 
 clean:
-	rm -rf grav grav.bin frames
+	rm -rf grav grav.bin grav.pkg frames
 
-.PHONY: run frames clean
+.PHONY: run frames flash clean

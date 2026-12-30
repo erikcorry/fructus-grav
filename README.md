@@ -6,13 +6,15 @@ sprites and their trails are 320x240 pixels in 8 colours.
 
 ![Planets and their trails around the pulsar](screenshot.png)
 
-Install `fructus-toolchain` 0.3.0 or newer from the
+Install `fructus-toolchain` 0.3.1 or newer from the
 [releases](https://github.com/erikcorry/fructus/releases), then:
 
 ```
 make            # grav.bin
 make run        # in a window, on the simulator
-make frames     # the first seconds as PNG files
+make frames     # the first five seconds as PNG files
+make grav.pkg   # for the flash of a board
+make flash      # onto a Model A, with fpga-icestorm's iceprog
 ```
 
 The program is 4.3 KB of code and constants, of the 32 KB there is room for.

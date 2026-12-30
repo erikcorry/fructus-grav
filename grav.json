@@ -1,0 +1,9 @@
+{
+  "name": ["Grav"],
+  "version": "1.0",
+  "author": ["Greg", "Bowering"],
+  "description": "Planets around a pulsar, from xscreensaver.",
+  "url": "https://github.com/erikcorry/fructus-grav",
+  "icon": "icon.ppm",
+  "program": "grav.bin"
+}
